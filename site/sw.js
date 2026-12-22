@@ -1,4 +1,4 @@
-const V = 'vk-dfcbdc0c';
+const V = 'vk-4aa33e17';
 const SHELL = ['/', '/c-427Z5ASM.js',  '/app.css', '/app.js', '/f/golos-cyr.woff2', '/f/golos-lat.woff2', '/f/unb-cyr.woff2', '/i/192.png', '/manifest.webmanifest'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
