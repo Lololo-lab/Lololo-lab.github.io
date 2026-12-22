@@ -1,0 +1,56 @@
+// Стартовые данные демо. После первого сохранения в админке сайт берёт данные оттуда.
+const p = (n) => `assets/img/${n}.webp`;
+const s = (amount, unit, price, name = '') => ({ id: `${amount}${unit}${name}`.replace(/[\s,.]/g, ''), name, amount, unit, price });
+
+export const seed = {
+  rev: 0,
+  settings: {
+    name: 'Чайын барбы?',
+    answer: 'Бар!',
+    intro: 'Чёрный, зелёный, с молоком и облепиховый. А к чаю самсы из тандыра, лагман, плов и бургеры.',
+    notice: { on: false, text: 'Сегодня работаем до 18:00' },
+    phone: '+996 999 555 911',
+    whatsapp: '996999555911',
+    instagram: 'vektor_studiokg',
+    addresses: [{ id: 'a1', title: 'Кафе в центре', address: 'г. Кара-Балта, ул. Примерная, 12', map: '' }],
+    hours: [
+      { open: '09:00', close: '23:00', off: false }, { open: '09:00', close: '23:00', off: false },
+      { open: '09:00', close: '23:00', off: false }, { open: '09:00', close: '23:00', off: false },
+      { open: '09:00', close: '00:00', off: false }, { open: '10:00', close: '00:00', off: false },
+      { open: '10:00', close: '22:00', off: false },
+    ],
+    delivery: { on: true, price: 100, freeFrom: 1000, min: 300, time: '40–60 минут', area: 'По городу. В сёла рядом везём по договорённости.' },
+    pickup: { on: true, time: '20–30 минут' },
+    hall: { on: true },
+    booking: { on: true, maxGuests: 20 },
+    payments: ['Наличными', 'Переводом MBank', 'Картой'],
+    paused: false,
+    promo: { on: true, title: 'Плов готовим к полудню', text: 'Казан один, поэтому после обеда плова может уже не быть. Если хочется наверняка, закажите утром.', itemId: 'plov', photo: p('stol') },
+  },
+  categories: [
+    { id: 'tea', name: 'Чай' }, { id: 'bake', name: 'Самсы и выпечка' }, { id: 'hot', name: 'Горячее' },
+    { id: 'fast', name: 'Фастфуд' }, { id: 'salad', name: 'Салаты' }, { id: 'cold', name: 'Холодные напитки' },
+  ],
+  items: [
+    { id: 'chai-black', cat: 'tea', name: 'Чай чёрный', desc: 'Заваривается в чайнике, подаём с сахаром.', photo: p('chai-black'), tag: 'хит', sizes: [s('0,4', 'л', 40), s('0,8', 'л', 70, 'Чайник')], extras: [{ id: 'lemon', name: 'Лимон', price: 15 }, { id: 'honey', name: 'Мёд, 30 г', price: 40 }, { id: 'milk', name: 'Молоко, 50 мл', price: 20 }] },
+    { id: 'chai-green', cat: 'tea', name: 'Чай зелёный', desc: 'Листовой, можно доливать кипяток.', photo: p('chai-green'), sizes: [s('0,4', 'л', 40), s('0,8', 'л', 70, 'Чайник')], extras: [{ id: 'lemon', name: 'Лимон', price: 15 }, { id: 'honey', name: 'Мёд, 30 г', price: 40 }] },
+    { id: 'chai-milk', cat: 'tea', name: 'Чай с молоком', desc: 'Крепкий чёрный чай на молоке. По желанию с солью и сливочным маслом.', photo: p('chai-milk'), sizes: [s('0,3', 'л', 60), s('0,8', 'л', 140, 'Чайник')], extras: [{ id: 'butter', name: 'Сливочное масло, 10 г', price: 20 }] },
+    { id: 'chai-oblepiha', cat: 'tea', name: 'Облепиховый чай', desc: 'Протёртая облепиха, мёд, имбирь.', photo: p('chai-oblepiha'), tag: 'новинка', sizes: [s('0,4', 'л', 130), s('1', 'л', 240, 'Чайник')], extras: [] },
+    { id: 'samsy-tandyr', cat: 'bake', name: 'Самсы из тандыра', desc: 'Говядина, курдюк, лук, зира. Тесто тонкое, снизу хрустит.', photo: p('samsy-tandyr'), tag: 'хит', sizes: [s('160', 'г', 90, '1 шт')], extras: [{ id: 'sauce', name: 'Томатный соус, 40 г', price: 20 }] },
+    { id: 'samsy-sloenye', cat: 'bake', name: 'Самсы слоёные', desc: 'Слоёное тесто, курица с луком, кунжут.', photo: p('samsy-sloenye'), sizes: [s('130', 'г', 70, '1 шт')], extras: [] },
+    { id: 'boorsok', cat: 'bake', name: 'Боорсоки', desc: 'Жарим в казане, подаём тёплыми.', photo: p('boorsok'), sizes: [s('200', 'г', 80), s('400', 'г', 150)], extras: [{ id: 'kaymak', name: 'Каймак, 50 г', price: 50 }, { id: 'jam', name: 'Варенье, 50 г', price: 30 }] },
+    { id: 'plov', cat: 'hot', name: 'Плов', desc: 'Рис, говядина, жёлтая морковь, нут, чеснок. С салатом из лука.', photo: p('plov'), tag: 'хит', sizes: [s('350', 'г', 240), s('500', 'г', 320, 'Большая')], extras: [{ id: 'meat', name: 'Ещё мяса, 80 г', price: 110 }] },
+    { id: 'lagman', cat: 'hot', name: 'Лагман', desc: 'Тянутая лапша, говядина, чеснок и острый перец.', photo: p('lagman'), tag: 'острое', sizes: [s('400', 'г', 230)], extras: [{ id: 'laza', name: 'Лаза, 20 г', price: 15 }] },
+    { id: 'manty', cat: 'hot', name: 'Манты', desc: 'Рубленая говядина с луком, на пару.', photo: p('manty'), sizes: [s('350', 'г', 220, '5 шт')], extras: [{ id: 'cream', name: 'Сметана, 40 г', price: 25 }] },
+    { id: 'shorpo', cat: 'hot', name: 'Шорпо', desc: 'Говядина, картофель, морковь, зелень.', photo: p('shorpo'), sizes: [s('400', 'мл', 210)], extras: [] },
+    { id: 'kesme', cat: 'hot', name: 'Кесме', desc: 'Суп с домашней лапшой, говядиной и овощами.', photo: p('kesme'), sizes: [s('400', 'мл', 190)], extras: [] },
+    { id: 'kebab', cat: 'hot', name: 'Люля-кебаб', desc: 'Говядина на углях, лепёшка, печёный перец и лук.', photo: p('kebab'), sizes: [s('250', 'г', 290)], extras: [] },
+    { id: 'burger', cat: 'fast', name: 'Бургер двойной', desc: 'Две котлеты из говядины, сыр, огурцы, томаты, соус.', photo: p('burger'), tag: 'хит', sizes: [s('320', 'г', 260)], extras: [{ id: 'cheese', name: 'Ещё сыра, 20 г', price: 30 }, { id: 'jal', name: 'Халапеньо, 15 г', price: 20 }] },
+    { id: 'shaurma', cat: 'fast', name: 'Шаурма с курицей', desc: 'Курица с гриля, маринованные огурцы, картофель, чесночный соус.', photo: p('shaurma'), sizes: [s('300', 'г', 200), s('450', 'г', 260, 'Большая')], extras: [{ id: 'cheese', name: 'Сыр, 20 г', price: 30 }] },
+    { id: 'fri', cat: 'fast', name: 'Картофель фри', desc: 'С кетчупом.', photo: p('fri'), sizes: [s('150', 'г', 100), s('250', 'г', 150)], extras: [{ id: 'csauce', name: 'Сырный соус, 30 г', price: 30 }] },
+    { id: 'shakarap', cat: 'salad', name: 'Шакарап', desc: 'Помидоры, красный лук, кинза, перец.', photo: p('shakarap'), sizes: [s('200', 'г', 110)], extras: [] },
+    { id: 'salat', cat: 'salad', name: 'Свежий с редисом', desc: 'Огурцы, помидоры, редис, зелень, масло.', photo: p('salat'), sizes: [s('220', 'г', 130)], extras: [] },
+    { id: 'kompot', cat: 'cold', name: 'Компот из ягод', desc: 'Малина, смородина, клубника.', photo: p('kompot'), sizes: [s('0,3', 'л', 50), s('1', 'л', 150, 'Кувшин')], extras: [] },
+    { id: 'limonad', cat: 'cold', name: 'Лимонад с мятой', desc: 'Лимон, мята, лёд.', photo: p('limonad'), sizes: [s('0,4', 'л', 120), s('1', 'л', 260, 'Кувшин')], extras: [] },
+  ],
+};
