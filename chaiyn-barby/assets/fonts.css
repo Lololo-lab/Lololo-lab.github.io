@@ -1,0 +1,15 @@
+@font-face{font-family:Podkova;font-weight:600;font-display:swap;src:url(fonts/podkova-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+2116}
+@font-face{font-family:Podkova;font-weight:600;font-display:swap;src:url(fonts/podkova-cyrillic-ext-600-normal.woff2) format("woff2");unicode-range:U+0460-052F}
+@font-face{font-family:Podkova;font-weight:600;font-display:swap;src:url(fonts/podkova-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Podkova;font-weight:700;font-display:swap;src:url(fonts/podkova-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+2116}
+@font-face{font-family:Podkova;font-weight:700;font-display:swap;src:url(fonts/podkova-cyrillic-ext-700-normal.woff2) format("woff2");unicode-range:U+0460-052F}
+@font-face{font-family:Podkova;font-weight:700;font-display:swap;src:url(fonts/podkova-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Golos;font-weight:400;font-display:swap;src:url(fonts/golos-text-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+2116}
+@font-face{font-family:Golos;font-weight:400;font-display:swap;src:url(fonts/golos-text-cyrillic-ext-400-normal.woff2) format("woff2");unicode-range:U+0460-052F}
+@font-face{font-family:Golos;font-weight:400;font-display:swap;src:url(fonts/golos-text-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Golos;font-weight:500;font-display:swap;src:url(fonts/golos-text-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+2116}
+@font-face{font-family:Golos;font-weight:500;font-display:swap;src:url(fonts/golos-text-cyrillic-ext-500-normal.woff2) format("woff2");unicode-range:U+0460-052F}
+@font-face{font-family:Golos;font-weight:500;font-display:swap;src:url(fonts/golos-text-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Golos;font-weight:600;font-display:swap;src:url(fonts/golos-text-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+2116}
+@font-face{font-family:Golos;font-weight:600;font-display:swap;src:url(fonts/golos-text-cyrillic-ext-600-normal.woff2) format("woff2");unicode-range:U+0460-052F}
+@font-face{font-family:Golos;font-weight:600;font-display:swap;src:url(fonts/golos-text-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
